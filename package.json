@@ -1,0 +1,14 @@
+{
+  "name": "dbs-chatbot",
+  "version": "1.0.0",
+  "description": "DBS 商业诊断工具箱 - 基于 dontbesilent 商业方法论的 AI 诊断聊天机器人",
+  "scripts": {
+    "start": "npx serve -s . -l $PORT",
+    "dev": "npx serve -s . -l 3000"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true,
+  "license": "MIT"
+}

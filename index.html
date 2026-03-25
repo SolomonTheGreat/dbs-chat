@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBS 商业诊断工具箱</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo">D</div>
+    <div>
+      <div class="header-title">DBS 商业诊断工具箱</div>
+      <div class="header-subtitle">by dontbesilent</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="clear-btn" onclick="clearChat()" title="清空对话">🗑️</button>
+    <button class="settings-btn" onclick="openSettings()">
+      <span class="status-dot" id="statusDot"></span>设置 API
+    </button>
+  </div>
+</div>
+
+<div class="skill-bar">
+  <button class="skill-chip active" data-skill="dbs" onclick="switchSkill(this)">🧭 自动路由</button>
+  <button class="skill-chip" data-skill="dbs-diagnosis" onclick="switchSkill(this)">🩺 商业诊断</button>
+  <button class="skill-chip" data-skill="dbs-benchmark" onclick="switchSkill(this)">🎯 对标分析</button>
+  <button class="skill-chip" data-skill="dbs-content" onclick="switchSkill(this)">📝 内容诊断</button>
+  <button class="skill-chip" data-skill="dbs-hook" onclick="switchSkill(this)">🎬 开头优化</button>
+  <button class="skill-chip" data-skill="dbs-action" onclick="switchSkill(this)">⚡ 执行力诊断</button>
+  <button class="skill-chip" data-skill="dbs-deconstruct" onclick="switchSkill(this)">🔬 概念拆解</button>
+</div>
+
+<div class="chat-container" id="chatContainer">
+  <div class="welcome" id="welcome">
+    <div class="welcome-logo">D</div>
+    <h2>DBS 商业诊断工具箱</h2>
+    <p>基于 dontbesilent 的商业方法论，帮你消解问题、找到对标、诊断内容、优化开头、提升执行力。</p>
+    <div class="welcome-cards">
+      <div class="welcome-card" onclick="quickStart('我有一个商业问题想搞清楚')">
+        <div class="card-title">🩺 商业问诊</div>
+        <div class="card-desc">带着具体问题来，消解优先于回答</div>
+      </div>
+      <div class="welcome-card" onclick="quickStart('我想找一个值得模仿的对标')">
+        <div class="card-title">🎯 找对标</div>
+        <div class="card-desc">五重过滤法，排除一切干扰</div>
+      </div>
+      <div class="welcome-card" onclick="quickStart('我有个选题想知道怎么做内容')">
+        <div class="card-title">📝 内容诊断</div>
+        <div class="card-desc">五维检测，诊断不代写</div>
+      </div>
+      <div class="welcome-card" onclick="quickStart('我知道该做什么但就是做不动')">
+        <div class="card-title">⚡ 执行力自检</div>
+        <div class="card-desc">阿德勒框架，找到真正原因</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="input-area">
+  <div class="input-wrapper">
+    <textarea class="input-box" id="inputBox" placeholder="说说你的问题..." rows="1"
+      onkeydown="handleKeyDown(event)" oninput="autoResize(this)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </div>
+  <div class="input-hint">Enter 发送 · Shift+Enter 换行 · 当前：<span id="currentSkillName">自动路由</span></div>
+</div>
+
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <h3>⚙️ API 设置</h3>
+    <div class="form-group">
+      <label>API Provider</label>
+      <select id="providerSelect" onchange="onProviderChange()">
+        <option value="minimax">MiniMax（海外版）</option>
+        <option value="minimax-cn">MiniMax（国内版）</option>
+        <option value="openai-compatible">OpenAI 兼容接口（自定义）</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>API Key</label>
+      <input type="password" id="apiKeyInput" placeholder="输入你的 API Key">
+    </div>
+    <div class="form-group" id="baseUrlGroup" style="display:none">
+      <label>Base URL</label>
+      <input type="text" id="baseUrlInput" placeholder="https://api.example.com/v1">
+      <div class="hint">自定义 OpenAI 兼容接口的 Base URL</div>
+    </div>
+    <div class="form-group">
+      <label>模型名称</label>
+      <input type="text" id="modelInput" placeholder="MiniMax-M2.7">
+      <div class="hint">MiniMax 推荐 MiniMax-M2.7 或 MiniMax-M2.5</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeSettings()">取消</button>
+      <button class="btn btn-primary" onclick="saveSettings()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="skills.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
